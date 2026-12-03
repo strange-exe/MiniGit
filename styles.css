@@ -980,6 +980,19 @@ code, kbd, pre { font-family: var(--font-mono); }
 .member p { margin: 0; color: var(--muted); font-size: 0.93rem; }
 .member .integ { color: var(--subtle); font-size: 0.9rem; }
 .member.lead .ds { color: var(--accent-text); }
+.member .gh { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: -4px 0 10px; font-size: 0.85rem; }
+.member .gh a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 24px;
+    color: var(--muted);
+    text-decoration: none;
+}
+.member .gh a:first-child { font-family: var(--font-mono); font-size: 0.8rem; }
+.member .gh a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.member .gh i { font-size: 1rem; }
+.team-note { margin: 14px 0 0; color: var(--subtle); font-size: 0.85rem; }
 
 /* ---------- Reports ---------- */
 .pdf {
