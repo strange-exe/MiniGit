@@ -968,7 +968,7 @@ code, kbd, pre { font-family: var(--font-mono); }
     border-bottom: 1px solid var(--line);
 }
 .member h3 { margin: 0; font-size: 1.12rem; letter-spacing: -0.01em; }
-.member .role { margin: 2px 0 10px; color: var(--muted); font-size: 0.9rem; }
+.member .role { margin: 2px 0 6px; color: var(--muted); font-size: 0.9rem; }
 .member .cmds { display: flex; flex-wrap: wrap; gap: 6px; }
 .member .cmds code {
     font-size: 0.78rem;
@@ -980,7 +980,8 @@ code, kbd, pre { font-family: var(--font-mono); }
 .member p { margin: 0; color: var(--muted); font-size: 0.93rem; }
 .member .integ { color: var(--subtle); font-size: 0.9rem; }
 .member.lead .ds { color: var(--accent-text); }
-.member .gh { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: -4px 0 10px; font-size: 0.85rem; }
+/* GitHub handle + commit count: the number carries the weight, the arrow marks a new tab */
+.member .gh { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0 0 10px; font-size: 0.85rem; }
 .member .gh a {
     display: inline-flex;
     align-items: center;
@@ -988,10 +989,14 @@ code, kbd, pre { font-family: var(--font-mono); }
     min-height: 24px;
     color: var(--muted);
     text-decoration: none;
+    transition: color 0.2s var(--ease);
 }
 .member .gh a:first-child { font-family: var(--font-mono); font-size: 0.8rem; }
-.member .gh a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .member .gh i { font-size: 1rem; }
+.member .gh .n { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.member .gh .ext { font-size: 0.75rem; margin-left: -2px; color: var(--subtle); transition: color 0.2s var(--ease); }
+.member .gh a:hover, .member .gh a:focus-visible { color: var(--text); }
+.member .gh a:hover .ext, .member .gh a:focus-visible .ext { color: var(--accent-text); }
 .team-note { margin: 14px 0 0; color: var(--subtle); font-size: 0.85rem; }
 
 /* ---------- Reports ---------- */
@@ -1293,6 +1298,9 @@ html.dv-locked { overflow: hidden; }
     }
     .cell:hover, .dl-link:hover, .refs a:hover { transform: translateY(-3px); border-color: var(--line-strong); }
     .cell-tint:hover { border-color: color-mix(in srgb, var(--accent-text) 50%, var(--line)); }
+    /* The new-tab arrow leans toward where the link goes; slight overshoot, fast settle */
+    .member .gh .ext { transition: color 0.2s var(--ease), transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1); }
+    .member .gh a:hover .ext { transform: translate(2px, -2px); }
 }
 
 /* ---------- Responsive ---------- */
